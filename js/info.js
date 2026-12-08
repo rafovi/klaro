@@ -176,50 +176,18 @@
     }
   }
 
-  /* Карта: Leaflet вантажимо, коли блок наближається; маркер прив'язаний до координат */
+  /* Карта Google (код embed-maps.org): вантажимо, коли блок наближається */
   var box = $('#kt-map');
   if (box) {
     var LAT = 50.4329, LNG = 30.5132;
-    var fail = function () { box.hidden = true; $('#kt-map-fb').hidden = false; };
-    var load = function () {
-      return new Promise(function (ok, no) {
-        if (window.L) return ok();
-        var css = document.createElement('link');
-        css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-        document.head.append(css);
-        var s = document.createElement('script');
-        s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-        s.onload = ok; s.onerror = no;
-        document.head.append(s);
-      });
+    var put = function () {
+      box.innerHTML = '<iframe title="KLARO на карті" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=' + LAT + ',' + LNG + '&t=m&z=16&ie=UTF8&iwloc=B&output=embed"></iframe>';
     };
-    var init = function () {
-      var touch = matchMedia('(hover: none)').matches;
-      var map = L.map(box, { center: [LAT + .0009, LNG], zoom: 16, scrollWheelZoom: false, zoomControl: false, dragging: !touch, tap: false });
-      L.control.zoom({ position: 'bottomright', zoomInTitle: 'Наблизити', zoomOutTitle: 'Віддалити' }).addTo(map);
-      /* плитки OpenStreetMap (без ключа) */
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-      }).on('tileerror', function () { if (!box.querySelector('.leaflet-tile-loaded')) fail(); }).addTo(map);
-      var icon = L.divIcon({
-        className: 'ktpin', iconSize: [64, 78], iconAnchor: [32, 74],
-        html: '<span class="ktpin-ring"></span><span class="ktpin-in"><svg viewBox="0 0 48 58"><path d="M24 56S4 37 4 22a20 20 0 0 1 40 0c0 15-20 34-20 34z" fill="#2B2D31"/><path d="M24 9c.9 6.4 3.6 9.1 10 10-6.4.9-9.1 3.6-10 10-.9-6.4-3.6-9.1-10-10C20.4 18.1 23.1 15.4 24 9z" fill="#FFC93C"/></svg></span><b>KLARO</b>'
-      });
-      L.marker([LAT, LNG], { icon: icon, keyboard: false, title: 'KLARO, вул. Антоновича, 48' }).addTo(map);
-      /* маркер «падає» на карту, коли її видно */
-      once([box], function () { box.classList.add('pin-go'); }, { threshold: 0.4 });
-      /* на телефоні карту рухають двома пальцями — прокрутка сторінки не застрягає */
-      if (touch) {
-        box.insertAdjacentHTML('beforeend', '<span class="kt-hint">Двома пальцями — рухати карту</span>');
-        box.addEventListener('touchstart', function (e) { if (e.touches.length > 1) map.dragging.enable(); else map.dragging.disable(); }, { passive: true });
-      }
-      if ('ResizeObserver' in window) new ResizeObserver(function () { map.invalidateSize(); }).observe(box);
-    };
-    if (!('IntersectionObserver' in window)) load().then(init).catch(fail);
+    if (!('IntersectionObserver' in window)) put();
     else {
       var mio = new IntersectionObserver(function (es) {
         if (!es[0].isIntersecting) return;
-        mio.disconnect(); load().then(init).catch(fail);
+        mio.disconnect(); put();
       }, { rootMargin: '600px 0px' });
       mio.observe(box);
     }
