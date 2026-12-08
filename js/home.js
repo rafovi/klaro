@@ -143,6 +143,51 @@
       layout(); cards.forEach(function (c, i) { c.classList.add('up'); dots[i].classList.add('on'); }); cur = 4; place(4, true);
       return;
     }
+
+    /* Робот їде за прокруткою: позицію веде сам браузер (scroll-driven animations), тому без запізнень.
+       Вниз — їде вперед і картки встають, вгору — їде назад і картки лягають. */
+    if (window.CSS && CSS.supports('animation-timeline: view()') && CSS.supports('animation-range: cover 10px cover 20px')) {
+      route.classList.add('scrub');
+      var scrubLayout = function () {
+        layout();
+        var vh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vh')) * 100 || innerHeight;
+        var H = route.offsetHeight, a0, a1, at = [];
+        if (vert) {
+          /* телефон: робот тримається на ~62% висоти екрана, поки їде вниз уздовж карток */
+          var Y = vh * .62;
+          a0 = stops[0] + vh - Y; a1 = stops[4] + vh - Y;
+          at = stops.map(function (s) { return s + vh - Y; });
+          cards.forEach(function (c, i) { c.style.setProperty('--c0', (at[i] - vh * .3) + 'px'); c.style.setProperty('--c1', (at[i] + 20) + 'px'); });
+        } else {
+          /* ПК: їде, поки блок проходить від середини екрана до верху */
+          var y0 = Math.max(vh * .25, Math.min(vh * .5, vh - H)), y1 = Math.min(vh * .1, y0 - 260);
+          a0 = vh - y0; a1 = vh - y1;
+          var st = (a1 - a0) / 4;
+          at = stops.map(function (s, i) { return a0 + st * i; });
+          cards.forEach(function (c, i) { c.style.setProperty('--c0', (at[i] - st * .7) + 'px'); c.style.setProperty('--c1', (at[i] + st * .15) + 'px'); });
+        }
+        dots.forEach(function (d, i) { d.style.setProperty('--c0', (at[i] - 30) + 'px'); d.style.setProperty('--c1', (at[i] + 10) + 'px'); });
+        robot.style.transition = 'none'; robot.style.transform = '';
+        fillEl.style.transition = 'none'; fillEl.style.transform = '';
+        var s = route.style;
+        s.setProperty('--a0', a0 + 'px'); s.setProperty('--a1', a1 + 'px');
+        s.setProperty('--rx0', vert ? '22px' : stops[0] + 'px'); s.setProperty('--rx1', vert ? '22px' : stops[4] + 'px');
+        s.setProperty('--ry0', vert ? (stops[0] - 22) + 'px' : '0px'); s.setProperty('--ry1', vert ? (stops[4] - 22) + 'px' : '0px');
+        s.setProperty('--rr', vert ? '90deg' : '0deg');
+      };
+      scrubLayout();
+      if ('ResizeObserver' in window) new ResizeObserver(scrubLayout).observe(route); else addEventListener('resize', scrubLayout);
+      /* щітка крутиться, лише поки сторінку гортають і блок на екрані */
+      var seen = false, spinT;
+      new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }).observe(route);
+      addEventListener('scroll', function () {
+        if (!seen) return;
+        robot.classList.add('drive'); clearTimeout(spinT);
+        spinT = setTimeout(function () { robot.classList.remove('drive'); }, 160);
+      }, { passive: true });
+      return;
+    }
+
     layout();
     if ('ResizeObserver' in window) new ResizeObserver(layout).observe(route); else addEventListener('resize', layout);
     /* маршрут проїжджається повністю, щойно блок з'явився на екрані — однаково на ПК і телефоні */

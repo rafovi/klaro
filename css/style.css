@@ -1210,3 +1210,18 @@ html.lenis, html.lenis body { height: auto; }
 }
 /* вузькі телефони: довгі слова в заголовку блоку заявки («Познайомимось») */
 @media (max-width: 380px) { .cta-box .h2 { font-size: 23px; } }
+
+/* «5 кроків»: робот і картки йдуть за прокруткою (браузер сам веде анімацію) */
+.route.scrub { view-timeline: --route block; }
+.route.scrub .robot, .route.scrub .road-line i, .route.scrub .road-dot, .route.scrub .stp {
+  animation-timeline: --route; animation-fill-mode: both; animation-timing-function: linear; animation-duration: auto; }
+.route.scrub .robot { animation-name: krRobot; animation-range: cover var(--a0) cover var(--a1); }
+.route.scrub .road-line i { animation-name: krFillX; animation-range: cover var(--a0) cover var(--a1); }
+.route.scrub .road-dot { transition: none; animation-name: krDot; animation-range: cover var(--c0) cover var(--c1); }
+.js .route.scrub .stp { transition: none; animation-name: krStand; animation-range: cover var(--c0) cover var(--c1); }
+@keyframes krRobot { from { transform: translate(var(--rx0), var(--ry0)) rotate(var(--rr)); } to { transform: translate(var(--rx1), var(--ry1)) rotate(var(--rr)); } }
+@keyframes krFillX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes krFillY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes krDot { to { background: var(--yellow); box-shadow: 0 0 0 5px rgba(255, 201, 60, .22); transform: scale(1.2); } }
+@keyframes krStand { 0% { opacity: 0; transform: rotateX(-84deg); } 25% { opacity: 1; } 82% { transform: rotateX(6deg); } 100% { opacity: 1; transform: none; } }
+@media (max-width: 1000px) { .route.scrub .road-line i { animation-name: krFillY; } }
