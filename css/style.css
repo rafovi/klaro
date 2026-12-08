@@ -1225,3 +1225,7 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes krDot { to { background: var(--yellow); box-shadow: 0 0 0 5px rgba(255, 201, 60, .22); transform: scale(1.2); } }
 @keyframes krStand { 0% { opacity: 0; transform: rotateX(-84deg); } 25% { opacity: 1; } 82% { transform: rotateX(6deg); } 100% { opacity: 1; transform: none; } }
 @media (max-width: 1000px) { .route.scrub .road-line i { animation-name: krFillY; } }
+/* ПК: блок «5 кроків» завмирає на екрані, поки робот їде; прогрес — від прокрутки всієї секції */
+.kr-pin { view-timeline: --kroky block; }
+.kr-pin > .wrap { position: sticky; top: var(--kr-top, 84px); }
+.kr-pin .route.scrub .robot, .kr-pin .route.scrub .road-line i, .kr-pin .route.scrub .road-dot, .kr-pin .route.scrub .stp { animation-timeline: --kroky; }

@@ -148,8 +148,12 @@
        Вниз — їде вперед і картки встають, вгору — їде назад і картки лягають. */
     if (window.CSS && CSS.supports('animation-timeline: view()') && CSS.supports('animation-range: cover 10px cover 20px')) {
       route.classList.add('scrub');
+      var sec = route.closest('section'), wrap = route.closest('.wrap');
+      var spacer = document.createElement('div'); spacer.className = 'kr-spacer'; spacer.setAttribute('aria-hidden', 'true');
+      sec.appendChild(spacer);
       var scrubLayout = function () {
         layout();
+        sec.classList.remove('kr-pin'); spacer.style.height = '0px';
         var vh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vh')) * 100 || innerHeight;
         var H = route.offsetHeight, a0, a1, at = [];
         if (vert) {
@@ -159,9 +163,18 @@
           at = stops.map(function (s) { return s + vh - Y; });
           cards.forEach(function (c, i) { c.style.setProperty('--c0', (at[i] - vh * .3) + 'px'); c.style.setProperty('--c1', (at[i] + 20) + 'px'); });
         } else {
-          /* ПК: їде, поки блок проходить від середини екрана до верху */
-          var y0 = Math.max(vh * .25, Math.min(vh * .5, vh - H)), y1 = Math.min(vh * .1, y0 - 260);
-          a0 = vh - y0; a1 = vh - y1;
+          /* ПК: блок «завмирає» на екрані (sticky), поки робот проїжджає всі 5 кроків, потім сторінка йде далі.
+             Блок ставимо так, щоб маршрут з картками був видно повністю. */
+          var headH = document.querySelector('.site-head').offsetHeight;
+          var routeBottom = route.getBoundingClientRect().bottom - wrap.getBoundingClientRect().top;
+          var pinTop = Math.round(Math.min(headH + 12, vh - 24 - routeBottom));
+          var travel = Math.round(Math.max(900, vh * 1.15));
+          sec.classList.add('kr-pin');
+          sec.style.setProperty('--kr-top', pinTop + 'px');
+          spacer.style.height = travel + 'px';
+          /* від появи секції до моменту, коли блок прилип: секція зверху на vh, обгортка — на відступ секції */
+          var stick = vh + wrap.offsetTop - pinTop;
+          a0 = stick + travel * .06; a1 = stick + travel * .9;
           var st = (a1 - a0) / 4;
           at = stops.map(function (s, i) { return a0 + st * i; });
           cards.forEach(function (c, i) { c.style.setProperty('--c0', (at[i] - st * .7) + 'px'); c.style.setProperty('--c1', (at[i] + st * .15) + 'px'); });
