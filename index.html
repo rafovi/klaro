@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KLARO — клінінг квартир і офісів у Києві</title>
+<meta name="description" content="Прибирання квартир, будинків і офісів у Києві: базове, генеральне, після ремонту, миття вікон, хімчистка меблів. Ціни від 1 700 грн, гарантія 24 години.">
+<meta name="theme-color" content="#F8FAFA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>(function(){var w=innerWidth,d=document.documentElement,mouse=matchMedia('(hover: hover)').matches,ok=0;function s(){var h=innerHeight;if(h>200){d.style.setProperty('--vh',h/100+'px');ok=1}}s();function r(){if(!ok)s()}addEventListener('load',r);setTimeout(r,300);addEventListener('resize',function(){if(mouse||!ok||innerWidth!==w){w=innerWidth;s()}})})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp">
+<link rel="stylesheet" href="css/style.css?v=14">
+</head>
+<body>
+<script src="js/data.js?v=14"></script>
+<script src="js/intro.js?v=14"></script>
+
+<main>
+  <!-- ===== Головний екран: протріть скло ===== -->
+  <section class="hero" id="hero" aria-label="KLARO — клінінг у Києві">
+    <img class="hero-img" src="img/hero.webp" alt="Світла чиста вітальня з білим диваном" fetchpriority="high">
+    <div class="hero-scrim"></div>
+    <canvas class="hero-bubbles" aria-hidden="true"></canvas>
+
+    <div class="wrap hero-content">
+      <h1 class="polish">Чисто, як<br>у <em>перший</em> день</h1>
+      <p class="hero-sub fade d1">Клінінг квартир, будинків і офісів у Києві. Працюємо за чек-листом, своєю технікою та професійною хімією — і даємо гарантію 24 години.</p>
+      <div class="hero-btns fade d2">
+        <button class="btn" type="button" data-order>Замовити прибирання
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <a class="btn btn-line" href="kalkulyator.html">Розрахувати ціну</a>
+      </div>
+      <ul class="hero-facts fade d3">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>від <b>1 700 грн</b></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg><span>гарантія <b>24 год</b></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>щодня <b>8:00–21:00</b></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Послуги ===== -->
+  <section class="sec" id="poslugy">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <p class="kicker rv">Послуги</p>
+          <h2 class="h2 polish">Приберемо все — від <em>квартири</em> до офісу</h2>
+        </div>
+        <p class="rv" data-d="2">Ціни «від» — для стандартного стану. Точну суму менеджер назве після короткої розмови або фото.</p>
+      </div>
+      <div class="svc-grid" id="svc-grid"></div>
+      <div class="svc-more rv"><a class="btn btn-dark" href="poslugy.html">Усі послуги та ціни</a></div>
+    </div>
+  </section>
+
+  <!-- ===== Чому ми ===== -->
+  <section class="sec sec-white" id="chomu">
+    <div class="wrap why">
+      <div class="why-ph wash">
+        <img src="img/why.webp" alt="Рука в жовтій рукавичці протирає поверхню з піною" loading="lazy">
+        <div class="why-badge"><b>24&nbsp;год</b><span>гарантія: щось не так — повернемось і переробимо безкоштовно</span></div>
+      </div>
+      <div>
+        <p class="kicker rv">Чому KLARO</p>
+        <h2 class="h2 polish">Чистота, яку <em>можна перевірити</em></h2>
+        <ul class="why-list">
+          <li class="why-it rv"><span class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 9 1.5 1.5L13 8M9 15h6"/></svg></span><div><h3>Чек-лист на кожну кімнату</h3><p>Ви бачите, що саме зроблено. Приймаєте роботу по пунктах, а не «на око».</p></div></li>
+          <li class="why-it rv"><span class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v4l-4 6v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6l-4-6V3"/><path d="M6 14h12"/></svg></span><div><h3>Професійна і еко-хімія</h3><p>Безпечна для дітей і тварин. На ваше прохання — тільки гіпоалергенні засоби.</p></div></li>
+          <li class="why-it rv"><span class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="m15.5 15.5 1.5 1.5 3-3"/></svg></span><div><h3>Навчені клінери</h3><p>Кожен проходить навчання і стажування. Працюють охайно, у формі та бахилах.</p></div></li>
+          <li class="why-it rv"><span class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h3>Гарантія 24 години</h3><p>Помітили недолік — напишіть протягом доби, приїдемо й виправимо безкоштовно.</p></div></li>
+          <li class="why-it rv"><span class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span><div><h3>Зручна оплата</h3><p>Готівкою, карткою або за рахунком для бізнесу — після того, як прийняли роботу.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5 кроків ===== -->
+  <section class="sec sec-dark on-dark" id="kroky">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <p class="kicker rv">Як ми працюємо</p>
+          <h2 class="h2 polish">П'ять кроків <em>до чистоти</em></h2>
+        </div>
+        <p class="rv" data-d="2">Від заявки до оплати — без сюрпризів. Ціну погоджуємо заздалегідь і не змінюємо на місці.</p>
+      </div>
+      <div class="route" id="route">
+        <div class="road" aria-hidden="true">
+          <span class="road-line"><i></i></span>
+          <span class="road-dot" style="--i:0"></span><span class="road-dot" style="--i:1"></span><span class="road-dot" style="--i:2"></span><span class="road-dot" style="--i:3"></span><span class="road-dot" style="--i:4"></span>
+          <span class="robot">
+            <svg viewBox="0 0 60 60">
+              <g transform="translate(47 12)"><g class="robot-brush"><path d="M0 0 L-10 -4 M0 0 L5 -10 M0 0 L6 8" stroke="#FFC93C" stroke-width="1.8" stroke-linecap="round"/></g></g>
+              <circle cx="30" cy="30" r="25" fill="#EEF2F3"/>
+              <circle cx="30" cy="30" r="24" fill="none" stroke="#B9C3C6" stroke-width="1.5"/>
+              <path d="M44.6 11.8 A25 25 0 0 1 44.6 48.2" fill="none" stroke="#FFC93C" stroke-width="5.5" stroke-linecap="round"/>
+              <circle cx="30" cy="30" r="13.5" fill="#2B2D31"/>
+              <circle cx="30" cy="30" r="9" fill="none" stroke="#4A4E55" stroke-width="1.4"/>
+              <circle cx="41" cy="30" r="2.6" fill="#FFC93C"/>
+              <circle cx="30" cy="30" r="2.4" fill="#FFC93C"/>
+            </svg>
+          </span>
+        </div>
+        <ol class="stps">
+          <li class="stp"><div class="stp-ph"><img src="img/st-1.webp" alt="Жінка залишає заявку телефоном" loading="lazy"><span class="stp-n">1</span></div><div class="stp-b"><h3>Заявка</h3><p>На сайті, телефоном або в месенджері — як зручно.</p></div></li>
+          <li class="stp"><div class="stp-ph"><img src="img/st-2.webp" alt="Рулетка для вимірювання площі" loading="lazy"><span class="stp-n">2</span></div><div class="stp-b"><h3>Оцінка</h3><p>Менеджер уточнює площу і стан, називає точну ціну.</p></div></li>
+          <li class="stp"><div class="stp-ph"><img src="img/st-3.webp" alt="Швабра і відро клінерів" loading="lazy" style="object-position:40% 50%"><span class="stp-n">3</span></div><div class="stp-b"><h3>Виїзд клінерів</h3><p>Приїжджаємо вчасно зі своєю технікою і засобами.</p></div></li>
+          <li class="stp"><div class="stp-ph"><img src="img/st-4.webp" alt="Чек-лист на планшеті" loading="lazy"><span class="stp-n">4</span></div><div class="stp-b"><h3>Приймання</h3><p>Перевіряєте роботу за чек-листом разом із бригадиром.</p></div></li>
+          <li class="stp"><div class="stp-ph"><img src="img/st-5.webp" alt="Оплата карткою через термінал" loading="lazy"><span class="stp-n">5</span></div><div class="stp-b"><h3>Оплата</h3><p>Тільки після того, як вам усе подобається.</p></div></li>
+        </ol>
+      </div>
+      <div class="steps-note rv">
+        <p>Після прибирання діє <b>гарантія 24 години</b>: якщо щось пропустили — повернемось і виправимо безкоштовно.</p>
+        <button class="btn" type="button" data-order>Залишити заявку</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Ціни ===== -->
+  <section class="sec" id="ciny">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <p class="kicker rv">Ціни</p>
+          <h2 class="h2 polish">Ціна залежить від <em>кількості кімнат</em></h2>
+        </div>
+        <p class="rv" data-d="2">Кухня, санвузол і коридор вже входять у вартість. Техніку всередині та штори можна додати окремо.</p>
+      </div>
+      <div class="prices">
+        <div class="p-card rv shine-host" id="p-card">
+          <div class="tabs" role="tablist" aria-label="Вид прибирання" id="p-tabs"><span class="tab-pill" aria-hidden="true"></span></div>
+          <div class="p-fade" id="p-panel" role="tabpanel">
+            <div class="p-rows" id="p-rows"></div>
+            <p class="p-note" id="p-note"></p>
+          </div>
+          <div class="p-foot">
+            <a class="btn btn-dark" href="kalkulyator.html">Розрахувати точно</a>
+            <button class="btn btn-line" type="button" data-order id="p-order">Замовити</button>
+          </div>
+        </div>
+        <div class="p-card extras rv" data-d="1">
+          <h3>Додаткові послуги</h3>
+          <p>Додаються до будь-якого прибирання.</p>
+          <ul id="extras"></ul>
+        </div>
+      </div>
+      <div class="sub-block" id="mini-calc">
+        <div class="mini rv">
+          <div class="mini-form">
+            <h3>Швидкий розрахунок</h3>
+            <p>Три кліки — і ви знаєте ціну. Вікна, хімчистку й більше додатків рахує <a href="kalkulyator.html" class="u-link">повний калькулятор</a>.</p>
+            <div class="mini-row"><span class="f-lab">Вид прибирання</span><div id="m-svc"></div></div>
+            <div class="mini-row"><span class="f-lab">Розмір</span><div id="m-room"></div></div>
+            <div class="mini-row"><span class="f-lab">Додати</span><div id="m-ex"></div></div>
+          </div>
+          <div class="rc-wrap rc-mini" aria-label="Розрахунок">
+            <div class="rc-slot" aria-hidden="true"></div>
+            <div class="rc-clip">
+              <div class="rc">
+                <ul class="r-lines" id="m-lines"></ul>
+                <div class="r-sum">
+                  <span>Разом</span>
+                  <span class="r-total"><small>від</small><span id="m-total"></span><small>грн</small></span>
+                  <span class="sr" id="m-sr" aria-live="polite"></span>
+                </div>
+                <div class="rc-btns">
+                  <button class="btn" type="button" id="m-order">Замовити</button>
+                  <a class="btn btn-line" id="m-full" href="kalkulyator.html">Детальніше</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sub-block" id="biznes">
+        <div class="biz on-dark rv">
+          <div class="biz-ph"><img src="img/s-biznes.webp" alt="Прибирання робочого столу в офісі" loading="lazy"></div>
+          <div class="biz-b">
+            <p class="kicker">Для бізнесу</p>
+            <h2 class="h2 polish">Чистий офіс — <em>до приходу команди</em></h2>
+            <p>Прибираємо вранці, ввечері або на вихідних. Договір, рахунок, закриваючі документи й постійна бригада.</p>
+            <ul class="biz-list">
+              <li><span>Офіси</span><b>від 1 500 грн</b></li>
+              <li><span>Кафе, магазини, медцентри</span><b>від 2 300 грн</b></li>
+              <li><span>Торгові центри</span><b>від 30 грн/м²</b></li>
+            </ul>
+            <button class="btn" type="button" data-order="biznes">Отримати пропозицію</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== Команда ===== -->
+  <section class="sec sec-white" id="komanda">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <p class="kicker rv">Команда</p>
+          <h2 class="h2 polish">Люди, яким <em>довіряють ключі</em></h2>
+        </div>
+        <p class="rv" data-d="2">Кожен клінер проходить перевірку, навчання і стажування з бригадиром, перш ніж поїде до вас.</p>
+      </div>
+      <div class="team">
+        <article class="tm"><div class="tm-ph wash"><img src="img/t-1.webp" alt="Ірина Коваль" loading="lazy" style="object-position:72% 40%"></div><h3>Ірина Коваль</h3><p>Менеджерка якості</p><span class="tm-exp">8 років у клінінгу</span></article>
+        <article class="tm"><div class="tm-ph wash" data-d="1"><img src="img/t-2.webp" alt="Олена Сидоренко" loading="lazy" style="object-position:58% 40%"></div><h3>Олена Сидоренко</h3><p>Старша клінерка</p><span class="tm-exp">6 років досвіду</span></article>
+        <article class="tm"><div class="tm-ph wash" data-d="2"><img src="img/t-3.webp" alt="Марта Левчук" loading="lazy" style="object-position:44% 40%"></div><h3>Марта Левчук</h3><p>Клінерка, хімчистка меблів</p><span class="tm-exp">4 роки досвіду</span></article>
+        <article class="tm"><div class="tm-ph wash" data-d="3"><img src="img/t-4.webp" alt="Андрій Бондар" loading="lazy" style="object-position:50% 40%"></div><h3>Андрій Бондар</h3><p>Бригадир бізнес-об'єктів</p><span class="tm-exp">7 років досвіду</span></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Знижки ===== -->
+  <section class="sec" id="znyzhky">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <p class="kicker rv">Знижки</p>
+          <h2 class="h2 polish">Наступне прибирання — <em>дешевше</em></h2>
+        </div>
+        <a class="btn btn-line rv" data-d="2" href="znyzhky.html">Умови знижок</a>
+      </div>
+      <div class="deals">
+        <div class="deal deal-y rv shine-host" data-bubbles><div class="deal-n"><span class="shine">300<small>грн</small></span></div><h3>За відгук у Google</h3><p>Напишіть чесний відгук після прибирання — знижка на наступне замовлення.</p></div>
+        <div class="deal rv shine-host" data-d="1" data-bubbles><div class="deal-n"><span class="shine">5<small>%</small></span></div><h3>За відмітку в Instagram</h3><p>Покажіть результат у сторіз і відмітьте @klaro.kyiv.</p></div>
+        <div class="deal deal-d rv" data-d="2" data-bubbles><div class="deal-n">5<small>%</small></div><h3>Кешбек за друга</h3><p>Порадьте нас — і отримайте 5% від замовлення друга на наступне прибирання.</p></div>
+      </div>
+      <div class="sub-block" id="kontakty">
+        <div class="cta-box rv">
+          <div>
+            <h2 class="h2 polish">Залиште заявку — <em>передзвонимо</em> за 15 хвилин</h2>
+            <p>Розкажіть, що треба прибрати. Менеджер уточнить деталі, назве точну ціну й підбере зручний час.</p>
+            <div class="btns">
+              <button class="btn" type="button" data-order>Замовити прибирання</button>
+              <a class="btn btn-line" href="kontakty.html">Усі контакти</a>
+            </div>
+          </div>
+          <ul class="c-list" id="c-list"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="js/core.js?v=14"></script>
+<script src="js/home.js?v=14"></script>
+<script src="js/calc.js?v=14"></script>
+</body>
+</html>

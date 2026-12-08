@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Калькулятор прибирання — KLARO, Київ</title>
+<meta name="description" content="Порахуйте вартість прибирання квартири, миття вікон чи хімчистки меблів у Києві: оберіть послугу, розмір і додатки — ціна одразу.">
+<meta name="theme-color" content="#F8FAFA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>(function(){var w=innerWidth,d=document.documentElement,mouse=matchMedia('(hover: hover)').matches,ok=0;function s(){var h=innerHeight;if(h>200){d.style.setProperty('--vh',h/100+'px');ok=1}}s();function r(){if(!ok)s()}addEventListener('load',r);setTimeout(r,300);addEventListener('resize',function(){if(mouse||!ok||innerWidth!==w){w=innerWidth;s()}})})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=14">
+</head>
+<body>
+<script src="js/data.js?v=14"></script>
+
+<main>
+  <section class="sec calc-page">
+    <div class="wrap">
+      <div class="sec-top" id="calc-top">
+        <div>
+          <p class="kicker">Калькулятор</p>
+          <h1 class="h2 page-h1 polish">Порахуйте <em>прибирання</em> за хвилину</h1>
+        </div>
+        <p>Оберіть послугу, розмір і додатки — ціна зʼявиться одразу. Точну суму менеджер підтвердить після короткої розмови або фото.</p>
+      </div>
+
+      <div class="calc" id="calc">
+        <div class="calc-form">
+          <div class="c-step">
+            <div class="c-h"><span class="c-n">1</span><h2>Що прибираємо</h2></div>
+            <div class="pick-grid" id="svc-pick" role="group" aria-label="Послуга"></div>
+          </div>
+          <div class="c-step">
+            <div class="c-h"><span class="c-n">2</span><h2 id="vol-t">Розмір квартири</h2></div>
+            <div class="vol" id="vol"></div>
+          </div>
+          <div class="c-step" id="st-ex">
+            <div class="c-h"><span class="c-n">3</span><h2>Додатково</h2><small>за бажанням</small></div>
+            <div class="ex-grid" id="ex"></div>
+          </div>
+        </div>
+
+        <aside class="rc-wrap" aria-label="Ваш розрахунок">
+          <div class="rc-slot" aria-hidden="true"></div>
+          <div class="rc-clip">
+            <div class="rc">
+              <div class="rc-h">
+                <span class="logo" style="font-size:17px" id="rc-logo"></span>
+                <span>Попередній розрахунок<br><small id="r-date"></small></span>
+              </div>
+              <ul class="r-lines" id="r-lines"></ul>
+              <p class="r-empty" id="r-empty" hidden>Оберіть хоча б одну річ для чистки.</p>
+              <div class="r-sum">
+                <span>Разом</span>
+                <span class="r-total"><small>від</small><span id="r-total"></span><small>грн</small></span>
+                <span class="sr" id="r-sr" aria-live="polite"></span>
+              </div>
+              <p class="r-min" id="r-min" hidden></p>
+              <button class="btn rc-btn" type="button" data-calc-order>Замовити за цією ціною</button>
+              <p class="r-foot">Хімія і техніка — наші. Гарантія 24 години.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="calc-bar" id="calc-bar">
+  <div class="calc-bar-in">
+    <button type="button" class="bar-sum" id="bar-go"><small>Разом від</small><span><span id="bar-total"></span> грн</span></button>
+    <button class="btn" type="button" data-calc-order>Замовити</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="js/core.js?v=14"></script>
+<script>document.getElementById('rc-logo').innerHTML = KLARO.logoHTML;</script>
+<script src="js/calc.js?v=14"></script>
+</body>
+</html>
